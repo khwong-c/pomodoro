@@ -3,6 +3,7 @@
 // import viteLogo from '/vite.svg'
 
 import './App.css'
+import TimerClock from "./components/session-timer/TimerClock.tsx";
 
 
 const App = () => {
