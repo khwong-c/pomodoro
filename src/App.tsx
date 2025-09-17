@@ -3,7 +3,7 @@
 // import viteLogo from '/vite.svg'
 
 import './App.css'
-import TimerClock from "./components/session-timer/TimerClock.tsx";
+import SessionTimer from "./components/session-timer/SessionTimer.tsx";
 
 
 const App = () => {
@@ -15,7 +15,7 @@ const App = () => {
     >
         <div className="content-center justify-center items-center"> Fugu 1</div>
         <div className="content-center justify-center items-center"> Fugu 2</div>
-        <div className="content-center justify-center items-center"> <TimerClock/></div>
+        <div className="content-center justify-center items-center"><SessionTimer/></div>
         <div className="content-center justify-center items-center"> Fugu 4</div>
     </div>
 }
