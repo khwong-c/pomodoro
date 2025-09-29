@@ -5,6 +5,7 @@
 import './App.css'
 import SessionTimer from "./components/session-timer/SessionTimer.tsx";
 import MediaPlayers from "./components/media-player/MediaPlayers.tsx";
+import StateDebugger from "./components/state-debugger/StateDebugger.tsx";
 
 
 const App = () => {
@@ -15,7 +16,7 @@ const App = () => {
         }}
     >
         <div className="content-center justify-center items-center"> Fugu 1</div>
-        <div className="content-center justify-center items-center"> Fugu 2</div>
+        <div className="content-center justify-center items-center"> <StateDebugger/></div>
         <div className="content-center justify-center items-center"><SessionTimer/></div>
         <div className="content-center justify-center items-center"> <MediaPlayers/></div>
     </div>
