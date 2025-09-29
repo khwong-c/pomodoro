@@ -1,10 +1,12 @@
 import {useReducer, type PropsWithChildren, useState} from "react";
-import {AppStateContext, appStateController, AppStateControllerContext} from "./appStateContext.ts";
-import appStateReducer from "./appStateReducer.ts";
+import {AppStateContext} from "./appStateContext.ts";
+import {appStateReducer, AppStateControllerContext, appStateController} from "./appStateReducer.ts";
 
 const AppStateProvider = (props: PropsWithChildren) => {
     const {children} = props;
-    const [appState, appStateDispatcher] = useReducer(appStateReducer, {});
+    const [appState, appStateDispatcher] = useReducer(appStateReducer, {
+        sessions: [],
+    });
 
     return (
         <AppStateContext.Provider value={appState}>

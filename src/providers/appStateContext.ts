@@ -1,21 +1,15 @@
-import {createContext, useContext, type ActionDispatch} from 'react';
-import type {AppDispatchPayload} from "./appStateReducer.ts";
+import {createContext, useContext} from 'react';
 
-export type AppState = {}
-
-export const AppStateContext = createContext<AppState>({});
-export const useAppState = () => useContext(AppStateContext);
-
-export type AppStateControllerPayload = { command: string } & Partial<{}>
-
-export const appStateController = (dispatcher: ActionDispatch<[payload: AppDispatchPayload]>) => {
-    return (payload: AppStateControllerPayload) => {
-    }
+export type Session = {
+    type: "work" | "rest";
+    length: number;
 }
 
-export const AppStateControllerContext = createContext<(payload: AppStateControllerPayload) => void>(
-    () => {
-        return
-    }
-);
-export const useAppStateController = () => useContext(AppStateControllerContext);
+export type AppState = {
+    sessions: Session[];
+}
+
+export const AppStateContext = createContext<AppState>({
+    sessions: [],
+});
+export const useAppState = () => useContext(AppStateContext);
