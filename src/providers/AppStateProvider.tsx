@@ -6,6 +6,8 @@ const AppStateProvider = (props: PropsWithChildren) => {
     const {children} = props;
     const [appState, appStateDispatcher] = useReducer(appStateReducer, {
         sessions: [],
+        workVideoURL: "",
+        restVideoURL: "",
     });
 
     return (

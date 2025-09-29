@@ -47,15 +47,48 @@ const SessionsSelector = (props: {
     )
 }
 
+const defaultWorkVideo = "https://www.youtube.com/watch?v=IyZXQa0rxqk"
+const defaultRestVideo = "https://www.youtube.com/watch?v=h9K46rHwkBk"
+
+const VideoSelector = (props: {
+    defaultValue: string,
+    updateFunc: (url: string) => void,
+}) => {
+    const {defaultValue, updateFunc} = props
+    const [urlInput, setUrlInput] = useState(defaultValue);
+    useEffect(() => {
+        updateFunc(defaultValue)
+    }, []);
+
+    return (<div className="w-full">
+        <input value={urlInput}
+               onChange={(e) => setUrlInput(e.target.value)}
+               onKeyPress={(e) => {
+                   if(e.key === "Enter") {
+                       updateFunc(urlInput)
+                   }
+               }}
+               className="w-80"
+        />
+        <button onClick={() => updateFunc(urlInput)}>
+            Set Video
+        </button>
+    </div>)
+}
+
 const SessionConfig = (props: Props) => {
     const appController = useAppStateController();
     const [selectedSessions, setSelectedSessions] = useState(sessionChoices[0].name);
     useEffect(() => {
         appController.setSessions(sessionChoices[0].sessions);
-    },[])
+        appController.setWorkVideo(defaultWorkVideo);
+        appController.setRestVideo(defaultRestVideo);
+    }, [])
     return (
         <div className="w-full h-full m-4 items-center justify-center content-center bg-emerald-900">
             <SessionsSelector value={selectedSessions} setValue={setSelectedSessions}/>
+            Work Video:<VideoSelector defaultValue={defaultWorkVideo} updateFunc={appController.setWorkVideo}/>
+            Rest Video:<VideoSelector defaultValue={defaultRestVideo} updateFunc={appController.setRestVideo}/>
         </div>
     )
 }

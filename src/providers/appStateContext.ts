@@ -7,9 +7,13 @@ export type Session = {
 
 export type AppState = {
     sessions: Session[];
+    workVideoURL: string;
+    restVideoURL: string;
 }
 
 export const AppStateContext = createContext<AppState>({
     sessions: [],
+    workVideoURL: "",
+    restVideoURL: "",
 });
 export const useAppState = () => useContext(AppStateContext);
