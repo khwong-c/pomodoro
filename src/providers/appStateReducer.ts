@@ -1,14 +1,14 @@
-import {createContext, useContext} from "react";
-import type {AppState, type Session} from "./appStateContext.ts";
+import {createContext, useContext, type ActionDispatch} from "react";
+import type {AppState, Session} from "./appStateContext.ts";
 
 export type AppDispatchPayload = {
     command: "reset" | "set-sessions" | "set-work-video" | "set-rest-video";
 } & Partial<{
     sessions: Session[];
-    videoURL: String;
+    videoURL: string;
 }>
 
-export const appStateReducer = (prev: AppState, payload: AppDispatchPayload) => {
+export const appStateReducer = (prev: AppState, payload: AppDispatchPayload) : AppState => {
     switch (payload.command) {
         case "set-sessions":
             return {
@@ -27,8 +27,9 @@ export const appStateReducer = (prev: AppState, payload: AppDispatchPayload) => 
             }
         case "reset":
             return prev
+        default:
+            return prev;
     }
-    return prev
 }
 
 

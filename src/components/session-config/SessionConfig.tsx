@@ -1,8 +1,8 @@
 import {type Session} from "../../providers/appStateContext.ts";
 import {useAppStateController} from "../../providers/appStateReducer.ts"
-import {useEffect, useState} from "react";
+import {type PropsWithChildren, useEffect, useState} from "react";
 
-const sessionChoices: ({ name: String } & { sessions: Session[] })[] = [
+const sessionChoices: ({ name: string } & { sessions: Session[] })[] = [
     {
         name: "Dev",
         sessions: [
@@ -76,7 +76,7 @@ const VideoSelector = (props: {
     </div>)
 }
 
-const SessionConfig = (props: Props) => {
+const SessionConfig = (props: PropsWithChildren) => {
     const appController = useAppStateController();
     const [selectedSessions, setSelectedSessions] = useState(sessionChoices[0].name);
     useEffect(() => {
