@@ -18,12 +18,18 @@ export const appStateReducer = (prev: AppState, payload: AppDispatchPayload) : A
         case "set-work-video":
             return {
                 ...prev,
-                workVideoURL: payload?.videoURL ?? "",
+                workPlayer: {
+                    ...prev.workPlayer,
+                    url: payload?.videoURL ?? ""
+                },
             }
         case "set-rest-video":
             return {
                 ...prev,
-                restVideoURL: payload?.videoURL ?? "",
+                restPlayer: {
+                    ...prev.restPlayer,
+                    url: payload?.videoURL ?? ""
+                },
             }
         case "reset":
             return prev
