@@ -2,13 +2,15 @@ import {createContext, useContext, type ActionDispatch} from "react";
 import type {AppState, Session} from "./appStateContext.ts";
 
 export type AppDispatchPayload = {
-    command: "reset" | "set-sessions" | "set-work-video" | "set-rest-video";
+    command: "reset" |
+        "set-sessions" | "set-work-video" | "set-rest-video" |
+        "start-sessions" | "next-session";
 } & Partial<{
     sessions: Session[];
     videoURL: string;
 }>
 
-export const appStateReducer = (prev: AppState, payload: AppDispatchPayload) : AppState => {
+export const appStateReducer = (prev: AppState, payload: AppDispatchPayload): AppState => {
     switch (payload.command) {
         case "set-sessions":
             return {
@@ -31,8 +33,23 @@ export const appStateReducer = (prev: AppState, payload: AppDispatchPayload) : A
                     url: payload?.videoURL ?? ""
                 },
             }
+        case "start-sessions":
+            return {
+                ...prev,
+                started: true,
+                currentSession: 0,
+            }
+        case "next-session":
+            return {
+                ...prev,
+                currentSession: prev.currentSession + 1,
+            }
         case "reset":
-            return prev
+            return {
+                ...prev,
+                started: false,
+                currentSession: 0,
+            }
         default:
             return prev;
     }
@@ -49,6 +66,9 @@ export const appStateController = (dispatcher: ActionDispatch<[payload: AppDispa
         },
         setRestVideo: (url: string) => {
             dispatcher({command: "set-rest-video", videoURL: url});
+        },
+        startSessions: () => {
+            dispatcher({command: "start-sessions"});
         },
     }
 }

@@ -63,7 +63,7 @@ const VideoSelector = (props: {
     return (<div className="w-full">
         <input value={urlInput}
                onChange={(e) => setUrlInput(e.target.value)}
-               onKeyPress={(e) => {
+               onKeyUp={(e) => {
                    if(e.key === "Enter") {
                        updateFunc(urlInput)
                    }
@@ -89,6 +89,9 @@ const SessionConfig = (props: PropsWithChildren) => {
             <SessionsSelector value={selectedSessions} setValue={setSelectedSessions}/>
             Work Video:<VideoSelector defaultValue={defaultWorkVideo} updateFunc={appController.setWorkVideo}/>
             Rest Video:<VideoSelector defaultValue={defaultRestVideo} updateFunc={appController.setRestVideo}/>
+            <button onClick={() => {
+                appController.startSessions()
+            }}>Start</button>
         </div>
     )
 }

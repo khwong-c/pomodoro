@@ -7,6 +7,8 @@ export type Session = {
 
 export type AppState = {
     sessions: Session[];
+    started: boolean;
+    currentSession: number;
     workPlayer: {
         url: string;
     };
@@ -17,6 +19,8 @@ export type AppState = {
 
 export const defaultState: AppState = {
     sessions: [],
+    started: false,
+    currentSession: 0,
     workPlayer: {url:""},
     restPlayer: {url:""},
 }
