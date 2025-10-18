@@ -4,10 +4,12 @@ import type {AppState, Session} from "./appStateContext.ts";
 export type AppDispatchPayload = {
     command: "reset" |
         "set-sessions" | "set-work-video" | "set-rest-video" |
+        "set-volume" |
         "start-sessions" | "next-session";
 } & Partial<{
     sessions: Session[];
     videoURL: string;
+    volume: number;
 }>
 
 export const appStateReducer = (prev: AppState, payload: AppDispatchPayload): AppState => {
@@ -50,6 +52,11 @@ export const appStateReducer = (prev: AppState, payload: AppDispatchPayload): Ap
                 started: false,
                 currentSession: 0,
             }
+        case "set-volume":
+            return {
+                ...prev,
+                volume: payload?.volume ?? 0.0,
+            }
         default:
             return prev;
     }
@@ -69,6 +76,22 @@ export const appStateController = (dispatcher: ActionDispatch<[payload: AppDispa
         },
         startSessions: () => {
             dispatcher({command: "start-sessions"});
+        },
+        setVolume: (volume: number) => {
+            dispatcher({command: "set-volume", volume: volume});
+        },
+        fadeout: async (fadeTimeout: number) => {
+            const updateInterval = 50;
+            const count = Math.floor(fadeTimeout / updateInterval) + 1;
+            const step = -1.0 / count;
+            const volumeList = Array.from(
+                { length: count },
+                (_, index) => Math.max(1.0 + index * step, 0.0)
+            );
+            for (const volume of volumeList) {
+                dispatcher({command: "set-volume", volume: volume});
+                await sleep(updateInterval);
+            }
         },
     }
 }

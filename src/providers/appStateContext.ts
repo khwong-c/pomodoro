@@ -15,6 +15,7 @@ export type AppState = {
     restPlayer: {
         url: string;
     };
+    volume: number;
 }
 
 export const defaultState: AppState = {
@@ -23,6 +24,7 @@ export const defaultState: AppState = {
     currentSession: 0,
     workPlayer: {url:""},
     restPlayer: {url:""},
+    volume: 0.0,
 }
 
 export const AppStateContext = createContext<AppState>(defaultState);

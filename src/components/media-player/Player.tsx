@@ -1,9 +1,17 @@
 import ReactPlayer from "react-player";
 
-const Player = (prop:{}) => {
+const Player = (props: {
+    url: string;
+    playing: boolean;
+    volume: number;
+}) => {
+    const {url, playing, volume} = props;
     return <ReactPlayer
-        src={"https://www.youtube.com/watch?v=IyZXQa0rxqk"}
+        src={url}
         style={{height: 'auto', aspectRatio: '16/9'}}
+        playing={playing}
+        loop={true}
+        volume={volume}
         // onStart={() => setState1(prev => ({...prev, playing: true}))}
         // onPause={() => setState1(prev => ({...prev, playing: false}))}
         // onPlay={() => setState1(prev => ({...prev, playing: true}))}
